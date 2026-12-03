@@ -68,6 +68,7 @@
         <li><a href="#ワールドのビルドの容量">ワールドのビルドの容量</a></li>
         <li><a href="#変更されないもの">変更されないもの</a></li>
         <li><a href="#注意">注意</a></li>
+        <li><a href="#MizFR-Worldを削除する">MizFR Worldを削除する</a></li>
         <li><a href="#利用規約">利用規約</a></li>
         <li><a href="#更新とお問い合わせ">更新とお問い合わせ</a></li>
       </ul>
@@ -82,26 +83,30 @@
 <p>まず、選んだ視点で描画を軽くすればフレーム時間が短くなるかを分析できます。次に、MizFR Worldのプレハブをシーンに置いて強度を「オフ」〜「ウルトラ」から選ぶと、ビルド時に軽量化が適用されます。もう一度分析すれば、前回の結果との差を確認できます。</p>
 <p>VRChat Inc.とは関係のない、非公式のツールです。</p>
 <h2 id="動作環境">動作環境</h2>
-<div class="table"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td data-label="項目">ワールドを制作するPC</td><td data-label="内容">Windowsのみ</td></tr><tr><td data-label="項目">対象</td><td data-label="内容">PC 版 VRChat のワールド（「詳細設定」の「Android ビルドへの適用」をオンにしたときは、Android 向けのビルドにも一部の機能を適用）</td></tr></tbody></table></div>
-<p>Android 向けのビルド（Quest 用）には、デフォルトでは MizFR World は適用されず、ビルドのコピーから MizFR World のコンポーネントだけが削除されます。「詳細設定」の「Android ビルドへの適用」をオンにすると、「Android ビルドへの適用」の節に挙げる機能が Android 向けのビルドにも適用されます。iOS などのほかのビルドターゲットには適用されません。</p>
+<h3 id="必要なもの">必要なもの</h3>
+<ul><li>WindowsのPC</li><li>VCCかALCOMで「VRChat SDK - Worlds」をインストールしたワールドのプロジェクト</li></ul>
+<p>アバター用のプロジェクトや、「VRChat SDK - Worlds」が入っていないプロジェクトでは使用できません。そのようなプロジェクトにインポートすると、Consoleに「MizPrism.MizFR.Editor.World.dll」を読み込めないという赤いエラーが表示され、メニューバーの「MizFR」→「Analysis」の分析だけが使える状態になります。</p>
+<p>対象はPC版VRChatのワールドです。Android向けのビルド（Quest用）には、デフォルトではMizFR Worldは適用されず、ビルドのコピーからMizFR Worldのコンポーネントだけが削除されます。「詳細設定」の「Android ビルドへの適用」をオンにすると、「Android ビルドへの適用」の節に挙げる機能がAndroid向けのビルドにも適用されます。iOSなどのほかのビルドターゲットには適用されません。</p>
 <h3 id="動作を確認したバージョン">動作を確認したバージョン</h3>
-<div class="table"><table><thead><tr><th>項目</th><th>バージョン</th><th>備考</th></tr></thead><tbody><tr><td data-label="項目">Unity</td><td data-label="バージョン">2022.3.22f1</td><td data-label="備考"></td></tr><tr><td data-label="項目">VRChat SDK - Worlds</td><td data-label="バージョン">3.10.5、3.10.6</td><td data-label="備考"></td></tr><tr><td data-label="項目">lilToon</td><td data-label="バージョン">2.3.4、2.4.1</td><td data-label="備考">lilToonのマテリアルを軽量化するとき。2.4.1で確認したのは、コンパイルとビルドのみです。ほかのバージョンは確認していません。</td></tr><tr><td data-label="項目">Mock HMD</td><td data-label="バージョン">1.4.0-preview.2</td><td data-label="備考">VRで分析するときのみ必要</td></tr></tbody></table></div>
-<p>VRChat SDKは、VRChat Creator Companion（VCC）でインストールしてください。VRChat SDKとlilToonはMizFRに同梱されていません。</p>
+<div class="table"><table><thead><tr><th>項目</th><th>バージョン</th><th>備考</th></tr></thead><tbody><tr><td data-label="項目">Unity</td><td data-label="バージョン">2022.3.22f1</td><td data-label="備考"></td></tr><tr><td data-label="項目">VRChat SDK - Worlds</td><td data-label="バージョン">3.10.5、3.10.6</td><td data-label="備考"></td></tr><tr><td data-label="項目">lilToon</td><td data-label="バージョン">2.3.4、2.4.1</td><td data-label="備考">lilToonのマテリアルを軽量化するとき。2.4.1で確認したのは、コンパイルとビルドのみです。ほかのバージョンは確認していません。</td></tr><tr><td data-label="項目">Mock HMD</td><td data-label="バージョン">1.4.0-preview.2</td><td data-label="備考">VRで分析するときのみ必要です。</td></tr></tbody></table></div>
+<p>VRChat SDKはVCCかALCOMでインストールします。VRChat SDKとlilToonはMizFR Worldには同梱されていません。</p>
 <h2 id="使い方">使い方</h2>
 <h3 id="1-インストールする">1. インストールする</h3>
-<p>unitypackageとVCC（またはALCOM）の、どちらか一方でインストールしてください。</p>
+<p>インストールの方法は、unitypackageとVCC（またはALCOM）の2つがあります。どちらか一方でインストールしてください。</p>
+<p>zipの中には、unitypackage（MizFR-World-バージョン.unitypackage）と「VCC」フォルダーのほか、README.txt、manual.txt、terms.txt、「other」フォルダーが入っています。</p>
 <p>unitypackageでインストールする場合は、次のとおりです。</p>
-<ol><li value="1">BOOTHの購入履歴からzipをダウンロードし、展開します。</li><li value="2">ワールドのプロジェクトをUnityで開き、zipの中のunitypackage（MizFR-World-バージョン.unitypackage）を「Project」ウィンドウにドラッグして、「Import」を押します。「Packages」→「MizFR World」に入ります。</li></ol>
-<p>VCCでインストールする場合は、次のとおりです。</p>
+<ol><li value="1">BOOTHの購入履歴からzipをダウンロードし、Unityのプロジェクトの外（ドキュメントフォルダーなど）に展開します。</li><li value="2">ワールドのプロジェクトをUnityで開き、zipの中のunitypackageを「Project」ウィンドウにドラッグして、表示された画面で「Import」を押します。「Packages」→「MizFR World」に入ります。</li></ol>
+<p>「VCC」フォルダーは、VCCかALCOMに登録してインストールするためのものです。Unityの「Project」ウィンドウや「Assets」フォルダーには入れないでください。「VCC」フォルダー（またはその中身）を「Assets」に入れてしまうと、unitypackageをインポートしても、インポートの画面で項目にチェックが入らず、「Packages」に追加されません。そのときは、「Assets」に入れたそのフォルダーを削除してから、unitypackageをもう一度インポートしてください。</p>
+<p>VCC（またはALCOM）でインストールする場合は、次のとおりです。</p>
 <ol><li value="1">BOOTHの購入履歴からzipをダウンロードし、削除しないフォルダー（ドキュメントフォルダーなど）に展開します。更新するときは、このフォルダーを新しいバージョンと入れ替えます。</li><li value="2">VCCの「Settings」を開き、「Packages」タブの「User Packages」にある「＋」を押して、zipの中の「VCC」フォルダーにある「com.mizprism.mizfr.world」フォルダーを選択します。</li><li value="3">ワールドのプロジェクトの「Manage Project」を開き、MizFR Worldの行にある「＋」を押します。</li></ol>
-<p>ALCOMを使う場合は、2. で「パッケージ&amp;テンプレート」の「ユーザーパッケージ」にある「パッケージを登録」を押して同じフォルダーを選択し、3. でプロジェクトの「管理」を開いてMizFR Worldの「＋」を押し、「適用」を押します。</p>
+<p>ALCOMを使う場合は、手順2で「パッケージ&amp;テンプレート」の「ユーザーパッケージ」にある「パッケージを登録」を押して同じフォルダーを選択し、手順3でプロジェクトの「管理」を開いてMizFR Worldの「＋」を押し、「適用」を押します。</p>
 <h3 id="2-分析する">2. 分析する</h3>
 <p>メニューバーの「MizFR &gt; Analysis」で「MizFR分析」ウィンドウを開きます。「視点」で「シーンビュー」か「カメラ」を選び、「この視点を分析」を押してください。</p>
 <p>分析は省いてもかまいません。省いた場合も、次の「3. 軽量化を設定する」で強度を選んでビルドすれば軽量化が適用されます。</p>
 <h3 id="3-軽量化を設定する">3. 軽量化を設定する</h3>
 <p>「Project」ウィンドウの「Packages」→「MizFR World」→「Prefabs」にある「MizFR World」を、「Hierarchy」ウィンドウにドラッグしてシーンに置きます。「軽量化の強度」を選んでビルドすると、シーン全体に軽量化が適用されます。1つのシーンに置くのは1つだけです。インスペクターの「Add Component」から「MIZPRISM」→「MizFR World」を、いずれかのGameObject（VRCWorldなど）に追加しても同じです。</p>
 <p>ビルドで何が変わるかは、MizFRのウィンドウで確認できます。このウィンドウは、置いたMizFR Worldのインスペクターで「MizFRウィンドウを開く」を押すと開きます。「ビルド時の変更内容を確認する」を押すと、機能ごとに、変更されるオブジェクトやマテリアルの数と、対象から外れたものの理由が表示されます。</p>
-<p>MizFR Worldは、メニューバーの「GameObject」→「MizFR World」、またはシーンにMizFR WorldがないときにMizFRウィンドウに表示される「MizFR Worldを追加」ボタンからも追加できます。押すとパッケージのプレハブがシーンのいちばん上の階層に置かれて選択され、すでにシーンにMizFR Worldがあるときは新しく追加せずにそれを選択します。「ビルド時の変更内容を確認する」を押すと、処理中の機能と進み具合を示すバーが表示され、途中でキャンセルできます。なお、MizFR WorldのGameObjectかその親に「EditorOnly」タグがあると、ビルドではMizFR Worldが削除されて軽量化が適用されないため、インスペクターとMizFRウィンドウに注意が表示されます。タグを「Untagged」などに変更すると適用されます。</p>
+<p>MizFRウィンドウを開いたまま、シーンからMizFR Worldを削除したときや、MizFR Worldのないシーンに切り替えたときは、MizFRウィンドウに「MizFR Worldを追加」ボタンが表示されます。押すと、パッケージのプレハブがシーンのいちばん上の階層に置かれて選択されます。すでにシーンにMizFR Worldがあるときは、新しく追加せずにそれを選択します。「ビルド時の変更内容を確認する」を押すと、処理中の機能と進み具合を示すバーが表示され、途中でキャンセルできます。なお、MizFR WorldのGameObjectかその親に「EditorOnly」タグがあると、ビルドではMizFR Worldが削除されて軽量化が適用されないため、インスペクターとMizFRウィンドウに注意が表示されます。タグを「Untagged」などに変更すると適用されます。</p>
 <h3 id="4-効果を確認する">4. 効果を確認する</h3>
 <p>もう一度分析し、「前回の分析との比較」で前回の結果と比べます。</p>
 <h2 id="強度と機能">強度と機能</h2>
@@ -216,6 +221,12 @@
 <p>「静的シャドウキャスターの統合」はUdonが参照しているオブジェクトを対象から外しますが、名前で検索して表示を切り替えるUdonは判別できません。</p>
 <h2 id="注意">注意</h2>
 <ul><li>ワールドによっては軽くならない場合があります。詳しくは「描画を軽くするとフレーム時間が短くなるか」を参照してください。</li><li>どの強度にも含まれない「静的メッシュの統合」は、ワールドによっては重くなります。オンにしたときは、変更の前後を分析で比較してください。</li><li>分析の結果はプロジェクトのLibraryフォルダーに保存されます（1回の分析につき最大で約9MB）。このとき、GPUを使用していたほかのプログラムの名前も記録されますが、外部には送信されません。結果が不要になったときは、「MizFR分析」ウィンドウの「結果を削除」で削除できます。</li><li>分析と「ビルド時の変更内容を確認する」を速くするため、Udonのプログラムを読み取った結果がプロジェクトのLibraryフォルダー（Library/MizFR/udon-reads.json）に保存されます（最大4,096件、最大32MB）。ビルドとPlayモードでは、この保存した結果は使われず、毎回プログラムを読み直します。</li><li>「LOD の自動生成」と「ポリゴン順序の最適化」のために、meshoptimizer.dllを同梱しています。公式のソースコードを改変せずにビルドしたもので、署名はありません。ウイルス対策ソフトによっては検出される場合があります（2026-11-02のVirusTotalでは71社中1社）。隔離された場合はこの2つの機能だけが動作しなくなり、ビルド時のコンソールにその旨が表示されます。</li></ul>
+<h2 id="MizFR-Worldを削除する">MizFR Worldを削除する</h2>
+<p>次の順に行います。パッケージを削除する手順3と4は、インストールした方法に合わせてどちらか一方だけを行います。</p>
+<ol><li value="1">シーンに置いたMizFR World（プレハブ、または追加したコンポーネント）を削除します。次のビルドから軽量化は適用されません。</li><li value="2">分析で「Mock HMDを追加」を使った場合は、「MizFR分析」ウィンドウの「Mock HMDを削除」を押します（パッケージを先に削除すると、このボタンも使えなくなります）。</li><li value="3">unitypackageでインストールした場合は、「Project」ウィンドウの「Packages」を右クリックして「Show in Explorer」を押します。エクスプローラーでプロジェクトのフォルダーが開くので、その中の「Packages」フォルダーにある「com.mizprism.mizfr.world」フォルダーを削除します。Unityの「Packages」→「MizFR World」と、このフォルダーは同じものです。このフォルダー名はUnityの「Project」ウィンドウには表示されず、エクスプローラーでだけ見えます。</li><li value="4">VCCかALCOMでインストールした場合は、VCCの「Manage Project」（ALCOMではプロジェクトの「管理」）で、MizFR Worldをプロジェクトから削除します。</li></ol>
+<p>どちらでインストールしたかは、プロジェクトのフォルダーにあるPackages/vpm-manifest.jsonに「com.mizprism.mizfr.world」があるかで分かります（あればVCCかALCOMでインストールしています）。</p>
+<h3 id="削除しても残るもの">削除しても残るもの</h3>
+<ul><li>分析の結果（プロジェクトのLibraryフォルダー）: 不要な場合は、MizFR Worldを削除する前に「MizFR分析」ウィンドウの「結果を削除」で削除できます。</li><li>「Optimize Mesh Data をオンにする」と「音声の取り込みの設定をまとめて変える」のボタンで変えた設定（プロジェクトの設定と音声の取り込みの設定）: MizFR Worldからは元に戻せないため、戻すときはUnityの設定で手動で戻してください。</li></ul>
 <h2 id="利用規約">利用規約</h2>
 <p>全文は、zipに同梱の利用規約（terms.txt）を参照してください。要点は次のとおりです。</p>
 <h3 id="利用の範囲">利用の範囲</h3>
@@ -225,7 +236,7 @@
 <h3 id="VRChat-SDKなどについて">VRChat SDKなどについて</h3>
 <ul><li>VRChat Inc.とは関係のない、非公式のツールです。</li><li>VRChat SDKとlilToonは同梱していません。それぞれの規約に従ってインストールしてください。</li><li>VRChatの素材についての権利は、MizFRには含まれません。</li><li>VRChat Inc.から求めがあった場合は、販売を終了することがあります。終了した後も、購入された方はそれまでのバージョンを使用し続けられます。</li></ul>
 <h3 id="返金">返金</h3>
-<p>ダウンロード商品のため、原則として返金はお受けしていません。動作環境で使用したときに説明どおりに動作せず、新しいバージョンでも解決できない場合は、代金を返金します。返金の方法は、BOOTHのメッセージで相談して決めます。</p>
+<p>ダウンロード商品のため、購入後の返金は原則としてお受けしていません。ただし、商品ページに記載した動作環境で使ったときに、本ツールが商品ページの説明どおりに動かない場合は、新しいバージョンで直します。直せない場合は、代金を返金します。なお、BOOTHはダウンロード商品の返金を扱わないため、返金の方法はBOOTHのメッセージで相談して決めます。</p>
 <p>MizFRに同梱した第三者のライブラリとその条項は、zipの「other」フォルダーにあるthird-party-notices.txtに記載しています。</p>
 <h2 id="更新とお問い合わせ">更新とお問い合わせ</h2>
 <p>新しいバージョンは、BOOTHの購入履歴から追加料金なしでダウンロードできます。</p>
